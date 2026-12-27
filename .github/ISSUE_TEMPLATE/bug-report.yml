@@ -1,0 +1,66 @@
+name: Bug report
+description: Something in a skill, the installer, or the validator behaves incorrectly.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please redact secrets, tokens, private code, and
+        personal data before submitting. For a security problem, stop here and
+        follow SECURITY.md instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the bug?
+      options:
+        - A skill's content or triggering
+        - The installer (scripts/install.py)
+        - The validator (scripts/validate.py)
+        - Documentation (README, AGENTS, examples, evals)
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or file involved
+      description: For example, backend-engineering, or scripts/install.py. Write "n/a" if none.
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The exact prompt or command you used, and the result you got. Quote errors in full.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Smallest reproduction
+      description: The shortest prompt, command, or file set that still shows the problem.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Agent or tool and version, operating system, and Python version if the installer or validator is involved.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed secrets, tokens, private code, and personal data from this report.
+          required: true
+        - label: I searched existing issues and did not find this already reported.
+          required: true

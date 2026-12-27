@@ -1,0 +1,4 @@
+# Blank issues are disabled so reports arrive with the information needed to
+# act on them. Security problems must not be reported publicly at all; see
+# SECURITY.md. Questions and support routes are described in SUPPORT.md.
+blank_issues_enabled: false

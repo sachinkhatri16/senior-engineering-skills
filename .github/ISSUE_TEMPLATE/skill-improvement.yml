@@ -1,0 +1,62 @@
+name: Skill improvement
+description: A rule is wrong, outdated, missing, unclear, or a skill triggers at the wrong time.
+title: "[Skill]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The strongest proposals name a concrete gap, the rule that should fill
+        it, and a primary source. Please do not paste copied text from books,
+        courses, or other skill packs; synthesize and cite.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or area
+      description: An existing skill name, or the new area you are proposing and why it cannot live in an existing skill.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of improvement
+      options:
+        - A rule is wrong or dangerous
+        - A rule is outdated
+        - A decision rule or failure mode is missing
+        - A rule is too vague to act on
+        - Triggering is wrong (loads when it should not, or misses when it should)
+        - Duplication or contradiction between skills
+        - A new skill is needed
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: The gap
+      description: What does an agent currently do, or fail to check, because of this? A real prompt and its output helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed rule or change
+      description: Wording an agent could act on, including when the rule does not apply.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Primary source where possible - specification, official documentation, standard, or original paper, with a link. Say plainly if this rests on experience alone.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: This is my own synthesis, not copied text.
+          required: true
+        - label: I checked the existing skill in full and this is not already covered.
+          required: true
